@@ -32,9 +32,14 @@ classifiers = [
 
 [tool.pytest]
 minversion = '9.0'
-addopts = ['-ra', '-q']
+# The example notebooks take a few minutes, so a plain run leaves them out.
+# 'pytest -m notebooks' runs them; a later -m on the command line wins.
+addopts = ['-ra', '-q', '-m', 'not notebooks']
 testpaths = [
     'storm_analysis/test'
+]
+markers = [
+    'notebooks: runs an example notebook in jupyter_notebooks/',
 ]
 
 [tool.setuptools]
@@ -47,6 +52,9 @@ build_py = "_custom_build.build_py"
 [project.optional-dependencies]
 test = [
     'pytest',
+    # Used by test_jupyter_notebooks.py to run the example notebooks.
+    'nbclient',
+    'ipykernel',
 ]
 gui = [
     'PyQt6',

@@ -45,7 +45,7 @@ From the repository root:
 pytest
 ```
 
-306 tests, around 45 seconds. Configuration lives in the `[tool.pytest]` table
+307 tests, around 45 seconds. Configuration lives in the `[tool.pytest]` table
 of `pyproject.toml` — that is pytest's TOML mode, which is why `minversion` is
 9.0. The older `[tool.pytest.ini_options]` spelling means ini mode; both are
 valid and neither is a mistake to be corrected into the other.
@@ -53,6 +53,20 @@ valid and neither is a mistake to be corrected into the other.
 Twelve of those, in `test_visualizer.py`, drive the visualizer GUI on Qt's
 offscreen platform and need PyQt6 (`pip install .[gui]`). Without it the
 whole file is reported as one skip, and CI does not install it.
+
+**The example notebooks are a separate run.** `test_jupyter_notebooks.py`
+executes every notebook in `jupyter_notebooks/`, each in its own empty
+directory, and takes a few minutes, so it carries the `notebooks` marker and
+the default `addopts` deselect it. Run it with `pytest -m notebooks`; it needs
+`nbclient` and `ipykernel` (`pip install .[test]`), and CI runs it as its own
+step in the Linux job. The kernel gets the parent of the `storm_analysis`
+that pytest imported prepended to `PYTHONPATH`, so it tests the same code
+even when the package is not installed. Two notebooks are skipped:
+`smlm_challenge_2013_dao3d_2dfixed` needs a dataset downloaded by hand, and
+`dask_multiprocessing` needs `dask` and `distributed`, which neither the
+package nor CI installs; it runs wherever they are present. A notebook that needs either kind of handling, or that reads
+another notebook's output, has to be listed in the tables at the top of the
+test file.
 
 Two things about reading the result:
 

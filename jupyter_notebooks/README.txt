@@ -44,6 +44,17 @@ spliner_measure_psf - How to measure a PSF for Spliner.
 voronoi_clustering - Using Voronoi diagrams to cluster localizations.
 
 
+Each notebook writes its files to the current directory, which Jupyter sets
+to the folder the notebook is in. To put them somewhere else, uncomment the
+os.chdir() line near the top of the notebook and point it at an empty
+directory.
+
+storm_analysis/test/test_jupyter_notebooks.py runs every notebook in this
+folder. A new notebook is picked up automatically; one that needs other
+notebooks run first, extra packages, or downloaded data has to be listed at
+the top of that file.
+
+
 A Docker image with Jupyter, Python3 and storm-analysis is also available.
 
 $ docker pull zhuanglab/jupyter-sa:latest
